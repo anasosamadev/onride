@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ON RIDE | تعليم سواقة</title>
+<meta name="description" content="اتعلم السواقة بثقة من أول حصة. 10 حصص عملية بـ 600 جنيه، مدرب معاك خطوة بخطوة ومواعيد على وقتك. احجز على واتساب.">
+<meta name="theme-color" content="#0F1A2C">
+<link rel="icon" href="assets/favicon.png">
+<meta property="og:title" content="ON RIDE | تعليم سواقة">
+<meta property="og:description" content="10 حصص عملية بـ 600 جنيه. مدرب معاك خطوة بخطوة، ومواعيد على وقتك.">
+<meta property="og:image" content="assets/logo_light.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1A2C;
+    --navy-soft:#16233A;
+    --cream:#EDE7D9;
+    --cream-deep:#E3DAC7;
+    --coral:#F26B3B;
+    --coral-deep:#D9531F;
+    --ink:#0F1A2C;
+    --muted:#5C6577;
+    --line:rgba(15,26,44,.12);
+    --radius:22px;
+    --shadow:0 18px 40px -24px rgba(15,26,44,.55);
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+    font-size:17px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+  .ltr{direction:ltr;unicode-bidi:embed;font-family:'Montserrat',sans-serif;letter-spacing:.02em}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(237,231,217,.92);
+    backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid rgba(15,26,44,.08);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:66px}
+  .bar img.logo{height:30px;width:auto}
+  .bar .btn-wa{height:40px;padding:0 16px;font-size:14px}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    border-radius:999px;font-weight:700;font-size:16px;
+    padding:0 26px;height:56px;border:1.5px solid transparent;
+    cursor:pointer;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    font-family:inherit;
+  }
+  .btn:active{transform:translateY(1px) scale(.995)}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 14px 26px -14px rgba(242,107,59,.9)}
+  .btn-primary:hover{background:var(--coral-deep)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:rgba(15,26,44,.22)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn-light{background:var(--cream);color:var(--navy)}
+  .btn-outline-light{background:transparent;color:var(--cream);border-color:rgba(237,231,217,.35)}
+  .btn svg{width:19px;height:19px;flex:none}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:34px 0 46px}
+  .hero .arrow{
+    position:absolute;top:-40px;left:-70px;width:290px;opacity:.14;
+    transform:rotate(-8deg);pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.06em;
+    color:var(--coral-deep);background:rgba(242,107,59,.12);
+    padding:7px 14px;border-radius:999px;margin:0 0 18px;
+  }
+  .hero h1{
+    font-size:clamp(32px,9vw,62px);line-height:1.18;font-weight:900;
+    margin:0 0 16px;letter-spacing:-.5px;position:relative;
+  }
+  .hero h1 .dot{color:var(--coral)}
+  .hero p.lead{
+    margin:0 0 26px;color:var(--muted);font-size:clamp(15px,4.2vw,19px);
+    max-width:34ch;line-height:1.85;position:relative;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;position:relative}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff;border:1px solid rgba(15,26,44,.09);
+    border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;
+    box-shadow:0 8px 18px -16px rgba(15,26,44,.7);
+  }
+  .chip b{color:var(--coral-deep);font-weight:900}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+  .hero-cta .btn{flex:1 1 210px}
+
+  /* ---------- price banner ---------- */
+  .price-band{
+    background:var(--navy);color:var(--cream);
+    border-radius:28px;padding:26px 22px;margin:0 0 8px;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    flex-wrap:wrap;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .price-band::after{
+    content:"";position:absolute;inset:auto -60px -110px auto;width:260px;height:260px;
+    background:radial-gradient(circle,rgba(242,107,59,.35),transparent 62%);
+  }
+  .price-band .lbl{font-size:13px;letter-spacing:.14em;color:rgba(237,231,217,.62);font-family:'Montserrat',sans-serif;text-transform:uppercase;margin:0 0 4px}
+  .price-band .num{font-size:clamp(30px,8vw,44px);font-weight:900;line-height:1.1;margin:0}
+  .price-band .num span{font-size:.5em;font-weight:700;color:var(--coral)}
+  .price-band .side{text-align:left;position:relative}
+  .price-band .side small{display:block;color:rgba(237,231,217,.72);font-size:14px}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0}
+  .sec-head{margin:0 0 26px}
+  .sec-head .kicker{
+    font-size:13px;font-weight:700;color:var(--coral-deep);letter-spacing:.08em;margin:0 0 8px;
+  }
+  .sec-head h2{font-size:clamp(25px,6.6vw,38px);line-height:1.3;font-weight:900;margin:0 0 10px}
+  .sec-head p{margin:0;color:var(--muted);max-width:52ch}
+
+  /* dark section */
+  .dark{background:var(--navy);color:var(--cream)}
+  .dark .sec-head h2{color:var(--cream)}
+  .dark .sec-head p{color:rgba(237,231,217,.7)}
+  .dark .sec-head .kicker{color:var(--coral)}
+
+  /* offer list */
+  .offer-grid{display:grid;gap:14px}
+  .offer-card{
+    background:var(--navy-soft);border:1px solid rgba(237,231,217,.12);
+    border-radius:var(--radius);padding:22px;
+  }
+  .offer-card .big{font-size:42px;font-weight:900;line-height:1;margin:0 0 6px;color:var(--cream)}
+  .offer-card .big em{font-style:normal;color:var(--coral);font-size:.55em;font-weight:700;margin-inline-start:6px}
+  .offer-card .cap{color:rgba(237,231,217,.72);font-size:15px;margin:0}
+  .tag{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;
+    color:var(--coral);border:1px solid rgba(242,107,59,.45);border-radius:999px;
+    padding:4px 12px;margin:0 0 12px;
+  }
+  ul.includes{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  ul.includes li{
+    display:flex;gap:12px;align-items:flex-start;
+    font-size:16px;color:rgba(237,231,217,.92);line-height:1.6;
+  }
+  ul.includes li .tick{
+    flex:none;width:26px;height:26px;border-radius:50%;
+    background:rgba(242,107,59,.16);display:grid;place-items:center;margin-top:2px;
+  }
+  ul.includes li .tick svg{width:14px;height:14px;stroke:var(--coral)}
+
+  /* steps */
+  .steps{display:grid;gap:16px;counter-reset:step}
+  .step{
+    position:relative;background:#fff;border:1px solid rgba(15,26,44,.08);
+    border-radius:var(--radius);padding:22px 22px 22px 22px;
+    display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;
+    box-shadow:0 16px 34px -30px rgba(15,26,44,.9);
+  }
+  .step .n{
+    width:48px;height:48px;border-radius:50%;background:var(--coral);color:#fff;
+    display:grid;place-items:center;font-weight:900;font-size:20px;
+    font-family:'Montserrat',sans-serif;flex:none;
+  }
+  .step h3{margin:2px 0 4px;font-size:19px;font-weight:800}
+  .step p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.7}
+
+  /* features */
+  .feats{display:grid;gap:14px}
+  .feat{
+    background:#fff;border:1px solid rgba(15,26,44,.08);border-radius:var(--radius);
+    padding:22px;box-shadow:0 16px 34px -30px rgba(15,26,44,.9);
+  }
+  .feat .ic{
+    width:44px;height:44px;border-radius:14px;background:rgba(242,107,59,.12);
+    display:grid;place-items:center;margin:0 0 14px;
+  }
+  .feat .ic svg{width:22px;height:22px;stroke:var(--coral-deep)}
+  .feat h3{margin:0 0 6px;font-size:18px;font-weight:800}
+  .feat p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.7}
+
+  /* faq */
+  .faq{display:grid;gap:10px}
+  details{
+    background:#fff;border:1px solid rgba(15,26,44,.08);border-radius:18px;
+    padding:0 20px;overflow:hidden;
+  }
+  details[open]{border-color:rgba(242,107,59,.35)}
+  summary{
+    list-style:none;cursor:pointer;padding:18px 0;font-weight:700;font-size:16.5px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .plus{
+    flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(15,26,44,.2);
+    display:grid;place-items:center;transition:.2s;
+  }
+  summary .plus::before{content:"";width:10px;height:10px;
+    background:linear-gradient(var(--ink),var(--ink)) center/10px 1.6px no-repeat,
+               linear-gradient(var(--ink),var(--ink)) center/1.6px 10px no-repeat;}
+  details[open] summary .plus{background:var(--coral);border-color:var(--coral);transform:rotate(45deg)}
+  details[open] summary .plus::before{background:linear-gradient(#fff,#fff) center/10px 1.6px no-repeat,
+               linear-gradient(#fff,#fff) center/1.6px 10px no-repeat}
+  details p{margin:0 0 18px;color:var(--muted);font-size:15.5px;line-height:1.8}
+
+  /* booking */
+  .book{position:relative;overflow:hidden}
+  .book .arrow-bg{position:absolute;bottom:-80px;right:-90px;width:320px;opacity:.1;transform:rotate(12deg)}
+  form{position:relative;display:grid;gap:14px;max-width:520px}
+  .field{display:grid;gap:7px}
+  .field label{font-size:14px;font-weight:700;color:rgba(237,231,217,.85)}
+  .field input,.field select,.field textarea{
+    font-family:inherit;font-size:16px;color:var(--navy);
+    background:var(--cream);border:1.5px solid transparent;border-radius:14px;
+    padding:14px 16px;height:54px;width:100%;outline:none;transition:.18s;
+    appearance:none;
+  }
+  .field select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230F1A2C' stroke-width='2.5'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:left 16px center;padding-left:42px}
+  .field textarea{height:auto;min-height:88px;padding-top:14px;resize:vertical;line-height:1.6}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--coral);box-shadow:0 0 0 4px rgba(242,107,59,.18)}
+  .field input::placeholder,.field textarea::placeholder{color:#9AA1AE}
+  form .btn{margin-top:6px;width:100%}
+  .form-note{font-size:13.5px;color:rgba(237,231,217,.6);margin:2px 0 0;line-height:1.7}
+  .err{color:#FFB4A0;font-size:13.5px;display:none;margin-top:2px}
+  .err.show{display:block}
+
+  /* contact */
+  .contact-grid{display:grid;gap:12px;margin-top:8px}
+  .contact-item{
+    display:flex;align-items:center;gap:14px;background:var(--navy-soft);
+    border:1px solid rgba(237,231,217,.12);border-radius:18px;padding:16px 18px;
+    transition:.18s;
+  }
+  .contact-item:hover{border-color:rgba(242,107,59,.5)}
+  .contact-item .ic{width:42px;height:42px;border-radius:12px;background:rgba(242,107,59,.16);display:grid;place-items:center;flex:none}
+  .contact-item .ic svg{width:20px;height:20px;stroke:var(--coral)}
+  .contact-item .txt small{display:block;font-size:12.5px;color:rgba(237,231,217,.6);letter-spacing:.04em}
+  .contact-item .txt b{font-size:17px;font-weight:800;letter-spacing:.04em}
+
+  /* footer */
+  footer{background:#0A1220;color:rgba(237,231,217,.6);padding:34px 0 96px;font-size:13.5px}
+  footer img{height:26px;width:auto;margin:0 0 14px;opacity:.95}
+  footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between}
+
+  /* sticky mobile action bar */
+  .dock{
+    position:fixed;inset:auto 0 0 0;z-index:50;display:flex;gap:10px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(237,231,217,.94);backdrop-filter:blur(12px);
+    border-top:1px solid rgba(15,26,44,.1);
+    transform:translateY(120%);transition:transform .28s ease;
+  }
+  .dock.show{transform:none}
+  .dock .btn{flex:1;height:50px;font-size:15px}
+  .dock .btn-ghost{flex:0 0 96px}
+
+  @media (min-width:760px){
+    body{font-size:18px}
+    header .bar{height:78px}
+    .bar img.logo{height:36px}
+    .hero{padding:60px 0 70px}
+    .hero .arrow{width:460px;top:-70px;left:-90px;opacity:.12}
+    .hero-copy{max-width:640px}
+    .offer-grid{grid-template-columns:1fr 1fr;align-items:start}
+    .offer-card{grid-column:1/-1}
+    ul.includes{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .feats{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr 1fr}
+    .price-band{padding:34px 38px}
+    section{padding:72px 0}
+    .dock{display:none}
+    footer{padding-bottom:34px}
+  }
+  @media (min-width:1000px){
+    .hero-cta .btn{flex:0 0 auto}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <img class="logo" src="assets/logo_dark.png" alt="ON RIDE - تعليم سواقة" width="900" height="286">
+    <a class="btn btn-primary btn-wa" href="#book" aria-label="احجز مكانك">
+      احجز مكانك
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <img class="arrow" src="assets/arrow_coral.png" alt="" aria-hidden="true">
+    <div class="wrap hero-copy">
+      <p class="eyebrow">تعليم سواقة في إسكندرية</p>
+      <h1>اتعلم السواقة بثقة من أول حصة<span class="dot">.</span></h1>
+      <p class="lead">حصص عملية جوه العربية، مدرب بيشرح بهدوء ويصبر عليك، ومواعيد بتظبطها على وقتك. عرض واحد واضح ومن غير لف ودوران.</p>
+      <div class="chips">
+        <span class="chip"><b>10</b> حصص عملية</span>
+        <span class="chip"><b>600</b> جنيه</span>
+        <span class="chip">مواعيد على وقتك</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#book">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14 0-.31-.02-.47-.02s-.43.06-.65.31c-.23.24-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+          احجز على واتساب
+        </a>
+        <a class="btn btn-ghost" href="tel:+201155443097">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          اتصل بينا
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="price-band">
+      <div>
+        <p class="lbl">العرض الوحيد</p>
+        <p class="num">600 <span>جنيه</span></p>
+      </div>
+      <div class="side">
+        <p class="num" style="font-size:clamp(22px,6vw,30px)">10 حصص سواقة كاملة</p>
+        <small>من غير إضافات مخفية</small>
+      </div>
+    </div>
+  </div>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">بكل وضوح</p>
+        <h2>عرض واحد بس، بكل وضوح.</h2>
+        <p>مفيش باقات كتير ولا اختيارات محيرة. عرض واحد بس، عشان تعرف بالظبط بتدفع إيه وبتاخد إيه.</p>
+      </div>
+      <div class="offer-grid">
+        <div class="offer-card">
+          <p class="tag">العرض الوحيد</p>
+          <p class="big">600 <em>جنيه</em></p>
+          <p class="cap">10 حصص سواقة كاملة</p>
+        </div>
+        <ul class="includes">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>10 حصص عملية جوه العربية</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>مدرب معاك خطوة بخطوة في كل حصة</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>تظبيط المواعيد على وقتك</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>متابعة معاك لحد ما تبقي جاهز تسوق لوحدك</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">الخطوات</p>
+        <h2>إزاي بتبدأ؟ 3 خطوات وخلاص.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="n">01</span>
+          <div>
+            <h3>ابعت بياناتك</h3>
+            <p>اكتب اسمك ورقم موبايلك واليوم اللي يناسبك في النموذج تحت. دقيقة واحدة.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="n">02</span>
+          <div>
+            <h3>بنكلمك</h3>
+            <p>بنراجع معاك التفاصيل ونأكد أول ميعاد يناسبك، من غير أي التزام زيادة.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="n">03</span>
+          <div>
+            <h3>تبدأ أول حصة</h3>
+            <p>تيجي تاخد أول حصة، وتكمل الـ 10 حصص على راحتك.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">معاك خطوة بخطوة</p>
+        <h2>بنسوق معاك من غير ضغط.</h2>
+        <p>أهم حاجة عندنا إنك تحس بالأمان في أول ما تمسك الدركسيون، وتطلع منها سواق واثق.</p>
+      </div>
+      <div class="feats">
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>
+          <h3>مدرب بيشرح بهدوء</h3>
+          <p>من غير عصبية ومن غير ما تحس إنك بطيء. كل سؤال له إجابة، وكل غلطة بنتعلم منها.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <h3>مواعيد مرنة</h3>
+          <p>شغل، جامعة، أو مذاكرة؟ بنرتب الحصص على الفاضي من يومك.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M6 18l1.5-6h9L18 18"/><circle cx="8" cy="20" r="1.4"/><circle cx="16" cy="20" r="1.4"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></div>
+          <h3>خطوات واضحة</h3>
+          <p>كل حصة ليها هدف محدد، وبتبني على اللي قبلها. مفيش لف ودوران.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9Z"/></svg></div>
+          <h3>10 حصص كفاية</h3>
+          <p>برنامج متكامل من أول مفتاح لحد ما تسوق لوحدك بثقة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">أسئلة</p>
+        <h2>أسئلة بتتكرر.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>إزاي أحجز مكاني؟ <span class="plus"></span></summary>
+          <p>اكتب اسمك ورقمك واليوم اللي يناسبك في النموذج، وهنكلمك على الواتساب نأكد الميعاد.</p>
+        </details>
+        <details>
+          <summary>العرض ده فيه إيه بالظبط؟ <span class="plus"></span></summary>
+          <p>10 حصص سواقة بـ 600 جنيه. مفيش عروض تانية غير ده، عشان تختار وانت مطمن.</p>
+        </details>
+        <details>
+          <summary>10 حصص كفاية أتعلم فيها؟ <span class="plus"></span></summary>
+          <p>البرنامج مبني إنك تخلصه وانت قادر تسوق بثقة. ولو حسيت إنك محتاج أكتر، بنتكلم في ده مع بعض.</p>
+        </details>
+        <details>
+          <summary>ينفع أغيّر ميعاد الحصة؟ <span class="plus"></span></summary>
+          <p>كلمنا قبل الحصة وبنحاول نظبطلك ميعاد تاني على حسب المتاح.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark book" id="book">
+    <img class="arrow-bg" src="assets/arrow_coral.png" alt="" aria-hidden="true">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">الحجز</p>
+        <h2>احجز مكانك في 10 حصص.</h2>
+        <p>ابعت بياناتك وهنكلمك على الواتساب نأكد الميعاد. البيانات بتوصلنا على طول.</p>
+      </div>
+      <form id="bookForm" novalidate>
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input id="name" name="name" type="text" placeholder="اكتب اسمك" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">رقم الموبايل</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr" required>
+          <span class="err" id="phoneErr">اكتب رقم موبايل صحيح (11 رقم يبدأ بـ 01).</span>
+        </div>
+        <div class="field">
+          <label for="day">اليوم اللي يناسبك</label>
+          <select id="day" name="day">
+            <option value="أي يوم">أي يوم يناسبكم</option>
+            <option value="السبت">السبت</option>
+            <option value="الحد">الحد</option>
+            <option value="الاتنين">الاتنين</option>
+            <option value="التلات">التلات</option>
+            <option value="الأربع">الأربع</option>
+            <option value="الخميس">الخميس</option>
+            <option value="الجمعة">الجمعة</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="note">ملاحظة (اختياري)</label>
+          <textarea id="note" name="note" placeholder="مثلاً: بفضّل بعد الضهر"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14 0-.31-.02-.47-.02s-.43.06-.65.31c-.23.24-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+          ابعت على واتساب
+        </button>
+        <p class="form-note">من غير دفع أونلاين. الحجز مجاني، والكلام في التفاصيل بيتظبط معاك.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="dark" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">كلمنا</p>
+        <h2>على طول معاك.</h2>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-item" href="https://wa.me/201203045942" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.9 8.9 0 0 1-4-.9L3 21l1.9-5.3a8.3 8.3 0 0 1-1-4A8.4 8.4 0 0 1 12.4 3 8.4 8.4 0 0 1 21 11.5Z"/></svg></span>
+          <span class="txt"><small>واتساب</small><b class="ltr">01203045942</b></span>
+        </a>
+        <a class="contact-item" href="tel:+201155443097">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+          <span class="txt"><small>تليفون</small><b class="ltr">01155443097</b></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo_light.png" alt="ON RIDE - تعليم سواقة" width="900" height="286">
+    <div class="row">
+      <span>ON RIDE — تعليم سواقة</span>
+      <span class="ltr">01203045942 · 01155443097</span>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn btn-primary" href="#book">احجز مكانك</a>
+  <a class="btn btn-ghost" href="tel:+201155443097">اتصل</a>
+</div>
+
+<script>
+(function(){
+  var WA_NUMBER = '201203045942';
+  var form = document.getElementById('bookForm');
+  var phone = document.getElementById('phone');
+  var phoneErr = document.getElementById('phoneErr');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var digits = phone.value.replace(/\D/g,'');
+    var day = document.getElementById('day').value;
+    var note = document.getElementById('note').value.trim();
+
+    if(!name){
+      document.getElementById('name').focus();
+      return;
+    }
+    if(!/^01\d{9}$/.test(digits)){
+      phoneErr.classList.add('show');
+      phone.focus();
+      return;
+    }
+    phoneErr.classList.remove('show');
+
+    var lines = [
+      'أنا ' + name + '، عايز أحجز 10 حصص ON RIDE بـ 600 جنيه.',
+      'رقم الموبايل: ' + digits,
+      'اليوم اللي يناسبني: ' + day
+    ];
+    if(note) lines.push('ملاحظة: ' + note);
+
+    var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+    window.open(url, '_blank', 'noopener');
+  });
+
+  phone.addEventListener('input', function(){ phoneErr.classList.remove('show'); });
+
+  // mobile dock appears once the hero is scrolled past
+  var dock = document.getElementById('dock');
+  var hero = document.querySelector('.hero');
+  if('IntersectionObserver' in window && hero){
+    new IntersectionObserver(function(entries){
+      dock.classList.toggle('show', !entries[0].isIntersecting);
+    }, {threshold:0.15}).observe(hero);
+  } else {
+    dock.classList.add('show');
+  }
+})();
+</script>
+</body>
+</html>
