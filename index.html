@@ -101,6 +101,8 @@
   .chip b{color:var(--coral-deep);font-weight:900}
   .hero-cta{display:flex;flex-wrap:wrap;gap:12px;position:relative}
   .hero-cta .btn{flex:1 1 210px}
+  .hero-grid{display:grid;gap:26px}
+  .hero-art{display:none}
 
   /* ---------- price banner ---------- */
   .price-band{
@@ -283,6 +285,12 @@
     .dock{display:none}
     footer{padding-bottom:34px}
   }
+  @media (min-width:900px){
+    .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:24px}
+    .hero .arrow{display:none}
+    .hero-art{display:grid;place-items:center}
+    .hero-art img{width:min(400px,100%);filter:drop-shadow(0 30px 50px rgba(242,107,59,.25));transform:rotate(-3deg)}
+  }
   @media (min-width:1000px){
     .hero-cta .btn{flex:0 0 auto}
   }
@@ -306,7 +314,8 @@
 
   <section class="hero">
     <img class="arrow" src="assets/arrow_coral.png" alt="" aria-hidden="true">
-    <div class="wrap hero-copy">
+    <div class="wrap hero-grid">
+    <div class="hero-copy">
       <p class="eyebrow">تعليم سواقة في إسكندرية</p>
       <h1>اتعلم السواقة بثقة من أول حصة<span class="dot">.</span></h1>
       <p class="lead">حصص عملية جوه العربية، مدرب بيشرح بهدوء ويصبر عليك، ومواعيد بتظبطها على وقتك. عرض واحد واضح ومن غير لف ودوران.</p>
@@ -325,6 +334,10 @@
           اتصل بينا
         </a>
       </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img src="assets/arrow_coral.png" alt="">
+    </div>
     </div>
   </section>
 
